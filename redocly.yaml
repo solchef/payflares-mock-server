@@ -1,0 +1,8 @@
+extends:
+  - recommended
+
+theme:
+  openapi:
+    expandResponses: all
+    requiredPropsFirst: true
+    sortPropsAlphabetically: true

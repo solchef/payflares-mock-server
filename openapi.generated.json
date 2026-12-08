@@ -1,0 +1,3301 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Payflares API",
+    "version": "1.0.0",
+    "description": "Generated from the Payflares Express mock API source. Mock integrations are simulated."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4010",
+      "description": "Local mock server"
+    },
+    {
+      "url": "https://api.payflares.co.ke",
+      "description": "Planned production API"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "get_health",
+        "summary": "GET /health",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "service": {
+                      "type": "string",
+                      "example": "payflares-mock-api"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "example": "mock"
+                    },
+                    "timestamp": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "payflares-mock-api",
+                  "mode": "mock",
+                  "timestamp": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "get_v1_health",
+        "summary": "GET /v1/health",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    },
+                    "service": {
+                      "type": "string",
+                      "example": "payflares-mock-api"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "example": "mock"
+                    },
+                    "timestamp": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "payflares-mock-api",
+                  "mode": "mock",
+                  "timestamp": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "operationId": "post_v1_auth_register",
+        "summary": "POST /v1/auth/register",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "phone": "example_value",
+                "email": "example_value",
+                "password": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "otp_required": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "dev_otp": {
+                      "type": "string",
+                      "example": "123456"
+                    }
+                  }
+                },
+                "example": {
+                  "user": {},
+                  "otp_required": true,
+                  "dev_otp": "123456"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/verify-otp": {
+      "post": {
+        "operationId": "post_v1_auth_verify_otp",
+        "summary": "POST /v1/auth/verify-otp",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "otp": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "phone": "example_value",
+                "otp": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "access_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "token_type": {
+                      "type": "string",
+                      "example": "Bearer"
+                    },
+                    "expires_in": {
+                      "type": "number",
+                      "example": 7200
+                    }
+                  }
+                },
+                "example": {
+                  "user": {},
+                  "access_token": "example_value",
+                  "refresh_token": "example_value",
+                  "token_type": "Bearer",
+                  "expires_in": 7200
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "operationId": "post_v1_auth_login",
+        "summary": "POST /v1/auth/login",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "email": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "phone": "example_value",
+                "email": "example_value",
+                "password": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "access_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "token_type": {
+                      "type": "string",
+                      "example": "Bearer"
+                    },
+                    "expires_in": {
+                      "type": "number",
+                      "example": 7200
+                    }
+                  }
+                },
+                "example": {
+                  "user": {},
+                  "access_token": "example_value",
+                  "refresh_token": "example_value",
+                  "token_type": "Bearer",
+                  "expires_in": 7200
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "operationId": "post_v1_auth_refresh",
+        "summary": "POST /v1/auth/refresh",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "refresh_token": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "refresh_token": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "refresh_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "token_type": {
+                      "type": "string",
+                      "example": "Bearer"
+                    },
+                    "expires_in": {
+                      "type": "number",
+                      "example": 7200
+                    }
+                  }
+                },
+                "example": {
+                  "access_token": "example_value",
+                  "refresh_token": "example_value",
+                  "token_type": "Bearer",
+                  "expires_in": 7200
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "operationId": "post_v1_auth_logout",
+        "summary": "POST /v1/auth/logout",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/auth/forgot-pin": {
+      "post": {
+        "operationId": "post_v1_auth_forgot_pin",
+        "summary": "POST /v1/auth/forgot-pin",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "otp_required": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "dev_otp": {
+                      "type": "string",
+                      "example": "123456"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "otp_required": true,
+                  "dev_otp": "123456"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/reset-pin": {
+      "post": {
+        "operationId": "post_v1_auth_reset_pin",
+        "summary": "POST /v1/auth/reset-pin",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "otp": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "pin": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "otp": "example_value",
+                "pin": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/auth/devices": {
+      "get": {
+        "operationId": "get_v1_auth_devices",
+        "summary": "GET /v1/auth/devices",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/auth/devices/{id}": {
+      "delete": {
+        "operationId": "delete_v1_auth_devices_id",
+        "summary": "DELETE /v1/auth/devices/:id",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/wallet": {
+      "get": {
+        "operationId": "get_v1_wallet",
+        "summary": "GET /v1/wallet",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "wallet"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "example": "KES"
+                    },
+                    "total_balance_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "wallets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "currency": "KES",
+                  "total_balance_kes_minor": 1,
+                  "wallets": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/wallet/{coin}": {
+      "get": {
+        "operationId": "get_v1_wallet_coin",
+        "summary": "GET /v1/wallet/:coin",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "wallet"
+        ],
+        "parameters": [
+          {
+            "name": "coin",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "balance_coin": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "price_kes": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "minimum_deposit": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    }
+                  }
+                },
+                "example": {
+                  "balance_coin": 1,
+                  "price_kes": 1,
+                  "minimum_deposit": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/wallet/deposit-address": {
+      "post": {
+        "operationId": "post_v1_wallet_deposit_address",
+        "summary": "POST /v1/wallet/deposit-address",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "wallet"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "network": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "coin": "USDT",
+                "network": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "minimum_deposit": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "warning": {
+                      "type": "string",
+                      "example": "Only send the selected asset on the selected network. Deposits on other networks may be lost."
+                    }
+                  }
+                },
+                "example": {
+                  "address": "example_value",
+                  "minimum_deposit": {},
+                  "warning": "Only send the selected asset on the selected network. Deposits on other networks may be lost."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/prices": {
+      "get": {
+        "operationId": "get_v1_prices",
+        "summary": "GET /v1/prices",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "prices"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "example": "KES"
+                    },
+                    "prices": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    }
+                  }
+                },
+                "example": {
+                  "currency": "KES",
+                  "prices": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/activity": {
+      "get": {
+        "operationId": "get_v1_activity",
+        "summary": "GET /v1/activity",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "activity"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example_value"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "success"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 1
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "object",
+                          "description": "Structure requires further inference."
+                        },
+                        "total_pages": {
+                          "type": "object",
+                          "description": "Structure requires further inference."
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {}
+                  ],
+                  "pagination": {
+                    "total": {},
+                    "total_pages": {}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/quotes": {
+      "post": {
+        "operationId": "post_v1_quotes",
+        "summary": "POST /v1/quotes",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "quotes"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "payment_type": {
+                    "type": "string",
+                    "enum": [
+                      "paybill",
+                      "till",
+                      "mpesa",
+                      "bank",
+                      "payflares_user"
+                    ]
+                  },
+                  "recipient": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "account": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "amount_kes_minor": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "example": {
+                "coin": "USDT",
+                "payment_type": "paybill",
+                "recipient": "example_value",
+                "account": "example_value",
+                "amount_kes_minor": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "coin": {
+                      "type": "string",
+                      "enum": [
+                        "USDT",
+                        "USDC",
+                        "BTC",
+                        "ETH",
+                        "SOL"
+                      ]
+                    },
+                    "account": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "amount_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "recipient_amount_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "spread_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "flat_fee_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "network_fee_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "excise_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "fee_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "total_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "you_pay_coin_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "rate": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "spread_rate": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "active"
+                    },
+                    "expires_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "idempotency_key": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "coin": "USDT",
+                  "account": "example_value",
+                  "amount_kes_minor": 1,
+                  "recipient_amount_kes_minor": 1,
+                  "spread_kes_minor": 1,
+                  "flat_fee_kes_minor": 1,
+                  "network_fee_kes_minor": 1,
+                  "excise_kes_minor": 1,
+                  "fee_kes_minor": 1,
+                  "total_kes_minor": 1,
+                  "you_pay_coin_minor": 1,
+                  "rate": 1,
+                  "spread_rate": 1,
+                  "status": "active",
+                  "expires_at": "example_value",
+                  "idempotency_key": "example_value",
+                  "created_at": "example_value"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/payments/confirm": {
+      "post": {
+        "operationId": "post_v1_payments_confirm",
+        "summary": "POST /v1/payments/confirm",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "idempotency_key": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "quote_id": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "pin": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "idempotency_key": "example_value",
+                "quote_id": "example_value",
+                "pin": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "202": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "quote_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "payment_type": {
+                      "type": "string",
+                      "enum": [
+                        "paybill",
+                        "till",
+                        "mpesa",
+                        "bank",
+                        "payflares_user"
+                      ]
+                    },
+                    "recipient": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "account_number": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "amount_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "processing"
+                    },
+                    "instapay_reference": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "mpesa_code": {
+                      "nullable": true
+                    },
+                    "receipt_code": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "failure_reason": {
+                      "nullable": true
+                    },
+                    "retry_count": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "idempotency_key": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "quote_id": "example_value",
+                  "user_id": "example_value",
+                  "payment_type": "paybill",
+                  "recipient": "example_value",
+                  "account_number": {},
+                  "amount_kes_minor": 1,
+                  "status": "processing",
+                  "instapay_reference": "example_value",
+                  "mpesa_code": "string",
+                  "receipt_code": "example_value",
+                  "failure_reason": "string",
+                  "retry_count": 0,
+                  "idempotency_key": "example_value",
+                  "created_at": "example_value"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/payments": {
+      "get": {
+        "operationId": "get_v1_payments",
+        "summary": "GET /v1/payments",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "payments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/payments/{id}": {
+      "get": {
+        "operationId": "get_v1_payments_id",
+        "summary": "GET /v1/payments/:id",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "payments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/payments/{id}/retry": {
+      "post": {
+        "operationId": "post_v1_payments_id_retry",
+        "summary": "POST /v1/payments/:id/retry",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "payments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          },
+          "409": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "example": "NEW_QUOTE_REQUIRED"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Create a new quote before retrying"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "NEW_QUOTE_REQUIRED",
+                  "message": "Create a new quote before retrying"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mock/instapay/complete/{paymentId}": {
+      "post": {
+        "operationId": "post_v1_mock_instapay_complete_paymentId",
+        "summary": "POST /v1/mock/instapay/complete/:paymentId",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "mock"
+        ],
+        "parameters": [
+          {
+            "name": "paymentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "example": "success"
+                  }
+                }
+              },
+              "example": {
+                "status": "success"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/webhooks/instapay": {
+      "post": {
+        "operationId": "post_v1_webhooks_instapay",
+        "summary": "POST /v1/webhooks/instapay",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "webhooks"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "webhook_id": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "payment_id": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "status": {
+                    "type": "string",
+                    "example": "success"
+                  },
+                  "mpesa_code": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "webhook_id": "example_value",
+                "reference": "example_value",
+                "payment_id": "example_value",
+                "status": "success",
+                "mpesa_code": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "received": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "processed": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                },
+                "example": {
+                  "received": true,
+                  "processed": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/instapay/status/{reference}": {
+      "get": {
+        "operationId": "get_v1_instapay_status_reference",
+        "summary": "GET /v1/instapay/status/:reference",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "instapay"
+        ],
+        "parameters": [
+          {
+            "name": "reference",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "reference": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "mock": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                },
+                "example": {
+                  "reference": "example_value",
+                  "status": "success",
+                  "mock": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/swaps": {
+      "post": {
+        "operationId": "post_v1_swaps",
+        "summary": "POST /v1/swaps",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "swaps"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from_coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "to_coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "amount": {
+                    "type": "number",
+                    "example": 1
+                  }
+                }
+              },
+              "example": {
+                "from_coin": "USDT",
+                "to_coin": "USDT",
+                "amount": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "amount_coin_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "amount_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "fee_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "reference": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "receipt_code": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "received_coin": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "received_amount_minor": {
+                      "type": "number",
+                      "example": 1
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "amount_coin_minor": 1,
+                  "amount_kes_minor": 0,
+                  "fee_kes_minor": 0,
+                  "reference": "example_value",
+                  "receipt_code": "example_value",
+                  "created_at": "example_value",
+                  "received_coin": {},
+                  "received_amount_minor": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/buy": {
+      "post": {
+        "operationId": "post_v1_buy",
+        "summary": "POST /v1/buy",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "buy"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "amount_kes_minor": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "phone": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "coin": "USDT",
+                "amount_kes_minor": 1,
+                "phone": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "buy"
+                    },
+                    "amount_kes_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "processing"
+                    },
+                    "instapay_reference": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "stk_push": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "example": "sent"
+                        },
+                        "phone": {
+                          "type": "string",
+                          "example": "example_value"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Approve the M-Pesa prompt to continue"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "type": "buy",
+                  "amount_kes_minor": 1,
+                  "status": "processing",
+                  "instapay_reference": "example_value",
+                  "created_at": "example_value",
+                  "stk_push": {
+                    "status": "sent",
+                    "phone": "example_value"
+                  },
+                  "message": "Approve the M-Pesa prompt to continue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/send/payflares": {
+      "post": {
+        "operationId": "post_v1_send_payflares",
+        "summary": "POST /v1/send/payflares",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "send"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "amount": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "to_phone": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "to_user": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "coin": "USDT",
+                "amount": 1,
+                "to_phone": "example_value",
+                "to_user": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "amount_coin_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "amount_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "fee_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "reference": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "receipt_code": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "amount_coin_minor": 1,
+                  "amount_kes_minor": 0,
+                  "fee_kes_minor": 0,
+                  "reference": "example_value",
+                  "receipt_code": "example_value",
+                  "created_at": "example_value"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/send/external": {
+      "post": {
+        "operationId": "post_v1_send_external",
+        "summary": "POST /v1/send/external",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "send"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "coin": {
+                    "type": "string",
+                    "enum": [
+                      "USDT",
+                      "USDC",
+                      "BTC",
+                      "ETH",
+                      "SOL"
+                    ]
+                  },
+                  "amount": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "pin": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "network": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "address": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "coin": "USDT",
+                "amount": 1,
+                "pin": "example_value",
+                "network": "example_value",
+                "address": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "amount_coin_minor": {
+                      "type": "number",
+                      "example": 1
+                    },
+                    "amount_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "fee_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "reference": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "receipt_code": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "amount_coin_minor": 1,
+                  "amount_kes_minor": 0,
+                  "fee_kes_minor": 0,
+                  "reference": "example_value",
+                  "receipt_code": "example_value",
+                  "created_at": "example_value"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/services/popular": {
+      "get": {
+        "operationId": "get_v1_services_popular",
+        "summary": "GET /v1/services/popular",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "services"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/services/search": {
+      "get": {
+        "operationId": "get_v1_services_search",
+        "summary": "GET /v1/services/search",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "services"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "description": "Structure requires further inference."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/saved-paybills": {
+      "get": {
+        "operationId": "get_v1_saved_paybills",
+        "summary": "GET /v1/saved-paybills",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "saved-paybills"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_v1_saved_paybills",
+        "summary": "POST /v1/saved-paybills",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "saved-paybills"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "paybill": {
+                    "type": "object",
+                    "description": "Structure requires further inference."
+                  },
+                  "account": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "label": "example_value",
+                "paybill": {},
+                "account": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "label": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "paybill": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    },
+                    "account": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "last_used_at": {
+                      "nullable": true
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "label": "example_value",
+                  "paybill": {},
+                  "account": "example_value",
+                  "last_used_at": "2026-12-08T12:00:00.000Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/saved-paybills/{id}": {
+      "delete": {
+        "operationId": "delete_v1_saved_paybills_id",
+        "summary": "DELETE /v1/saved-paybills/:id",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "saved-paybills"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/receipts/verify": {
+      "post": {
+        "operationId": "post_v1_receipts_verify",
+        "summary": "POST /v1/receipts/verify",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "receipts"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "receipt_code": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "receipt_code": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "valid": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "description": "Structure requires further inference."
+                    }
+                  }
+                },
+                "example": {
+                  "valid": true,
+                  "receipt": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/kyc/submit": {
+      "post": {
+        "operationId": "post_v1_kyc_submit",
+        "summary": "POST /v1/kyc/submit",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "kyc"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/kyc/status": {
+      "get": {
+        "operationId": "get_v1_kyc_status",
+        "summary": "GET /v1/kyc/status",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "kyc"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/profile": {
+      "get": {
+        "operationId": "get_v1_profile",
+        "summary": "GET /v1/profile",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "profile"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "limits": {
+                      "type": "object",
+                      "properties": {
+                        "daily_limit_kes_minor": {
+                          "type": "number",
+                          "example": 50000000
+                        },
+                        "daily_limit_used_kes_minor": {
+                          "type": "number",
+                          "example": 1
+                        }
+                      }
+                    },
+                    "preferences": {
+                      "type": "object",
+                      "properties": {
+                        "language": {
+                          "type": "string",
+                          "example": "example_value"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "limits": {
+                    "daily_limit_kes_minor": 50000000,
+                    "daily_limit_used_kes_minor": 1
+                  },
+                  "preferences": {
+                    "language": "example_value"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      },
+      "put": {
+        "operationId": "put_v1_profile",
+        "summary": "PUT /v1/profile",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "profile"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "language": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "name": "example_value",
+                "language": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/referral": {
+      "get": {
+        "operationId": "get_v1_referral",
+        "summary": "GET /v1/referral",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "referral"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "example": "PAYFLARES-DEMO"
+                    },
+                    "link": {
+                      "type": "string",
+                      "example": "https://payflares.co.ke/join/PAYFLARES-DEMO"
+                    },
+                    "earnings_kes_minor": {
+                      "type": "number",
+                      "example": 0
+                    },
+                    "referrals": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  }
+                },
+                "example": {
+                  "code": "PAYFLARES-DEMO",
+                  "link": "https://payflares.co.ke/join/PAYFLARES-DEMO",
+                  "earnings_kes_minor": 0,
+                  "referrals": [
+                    "string"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/support/tickets": {
+      "post": {
+        "operationId": "post_v1_support_tickets",
+        "summary": "POST /v1/support/tickets",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "support"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "example": "example_value"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "example": "example_value"
+                  }
+                }
+              },
+              "example": {
+                "topic": "example_value",
+                "subject": "example_value"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "user_id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "topic": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "subject": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "status": {
+                      "type": "string",
+                      "example": "open"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "user_id": "example_value",
+                  "topic": "example_value",
+                  "subject": "example_value",
+                  "status": "open",
+                  "created_at": "example_value"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/support/faqs": {
+      "get": {
+        "operationId": "get_v1_support_faqs",
+        "summary": "GET /v1/support/faqs",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "support"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "faq_1"
+                          },
+                          "question": {
+                            "type": "string",
+                            "example": "How long do payments take?"
+                          },
+                          "answer": {
+                            "type": "string",
+                            "example": "Most mobile-money payments complete within minutes. Delayed payments remain processing until confirmed."
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "faq_1",
+                      "question": "How long do payments take?",
+                      "answer": "Most mobile-money payments complete within minutes. Delayed payments remain processing until confirmed."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/mock/admin-token": {
+      "post": {
+        "operationId": "post_v1_mock_admin_token",
+        "summary": "POST /v1/mock/admin-token",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "mock"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "token_type": {
+                      "type": "string",
+                      "example": "Bearer"
+                    }
+                  }
+                },
+                "example": {
+                  "access_token": "example_value",
+                  "token_type": "Bearer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/v1/admin/payments": {
+      "get": {
+        "operationId": "get_v1_admin_payments",
+        "summary": "GET /v1/admin/payments",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "success"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {}
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/admin/payments/{id}/retry": {
+      "post": {
+        "operationId": "post_v1_admin_payments_id_retry",
+        "summary": "POST /v1/admin/payments/:id/retry",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/admin/kyc": {
+      "get": {
+        "operationId": "get_v1_admin_kyc",
+        "summary": "GET /v1/admin/kyc",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "kyc_demo_001"
+                          },
+                          "user_id": {
+                            "type": "string",
+                            "example": "usr_demo_001"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "kyc_demo_001",
+                      "user_id": "usr_demo_001"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/admin/kyc/{id}/{decision}": {
+      "post": {
+        "operationId": "post_v1_admin_kyc_id_decision",
+        "summary": "POST /v1/admin/kyc/:id/:decision",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "decision",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "example_value"
+                    },
+                    "reviewed_at": {
+                      "type": "string",
+                      "example": "example_value"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "example_value",
+                  "reviewed_at": "example_value"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/admin/config/fees": {
+      "get": {
+        "operationId": "get_v1_admin_config_fees",
+        "summary": "GET /v1/admin/config/fees",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      },
+      "put": {
+        "operationId": "put_v1_admin_config_fees",
+        "summary": "PUT /v1/admin/config/fees",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          },
+          "401": {
+            "description": "Authentication required or token invalid."
+          }
+        }
+      }
+    },
+    "/v1/mock/reset": {
+      "post": {
+        "operationId": "post_v1_mock_reset",
+        "summary": "POST /v1/mock/reset",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "mock"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Mock state reset"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "message": "Mock state reset"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "get_openapi.json",
+        "summary": "GET /openapi.json",
+        "description": "Generated from src/server.ts. Review inferred contracts before production use.",
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Inferred successful response. Validate against runtime output.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Inferred dynamically; validate against the running API."
+                },
+                "example": {}
+              }
+            }
+          },
+          "400": {
+            "description": "Validation or business-rule error."
+          }
+        }
+      }
+    }
+  }
+}
