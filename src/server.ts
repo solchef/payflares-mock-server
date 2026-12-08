@@ -12,7 +12,12 @@ const app = express();
 const PORT = Number(process.env.PORT || 4010);
 const SECRET = process.env.JWT_SECRET || "local-only-payflares-secret";
 const latency = Number(process.env.MOCK_LATENCY_MS || 0);
-app.use(cors());
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use((req, _res, next) => {
   if (latency) setTimeout(next, latency);
