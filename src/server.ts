@@ -14,7 +14,7 @@ const SECRET = process.env.JWT_SECRET || "local-only-payflares-secret";
 const latency = Number(process.env.MOCK_LATENCY_MS || 0);
 app.use(
   cors({
-    origin: true,
+    origin: "*",
     credentials: true,
   }),
 );
